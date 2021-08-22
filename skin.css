@@ -1,0 +1,17 @@
+body {
+  font-family: system-ui, sans-serif;
+  background: #f0ebe3;
+  margin: 0;
+  padding: 2rem;
+}
+
+.shell {
+  max-width: 40rem;
+}
+
+pre {
+  background: #fff;
+  border: 1px solid #ccc;
+  padding: 0.75rem;
+  overflow: auto;
+}
