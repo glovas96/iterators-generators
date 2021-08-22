@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>manual iterator</title>
+    <link rel="stylesheet" href="skin.css" />
+  </head>
+  <body>
+    <h1>Ручной iterator</h1>
+    <p><a href="hub.html">hub</a></p>
+    <pre id="out"></pre>
+    <script>
+      const out = document.getElementById('out');
+      function log(line) {
+        console.log(line);
+        out.textContent += line + '\n';
+      }
+
+      const bag = {
+        items: ['α', 'β', 'γ'],
+        [Symbol.iterator]() {
+          let i = 0;
+          const items = this.items;
+          return {
+            next() {
+              if (i < items.length) return { value: items[i++], done: false };
+              return { value: undefined, done: true };
+            },
+          };
+        },
+      };
+
+      for (const ch of bag) log(`for..of ${ch}`);
+      const it = bag[Symbol.iterator]();
+      log(`manual next → ${JSON.stringify(it.next())}`);
+      log(`manual next → ${JSON.stringify(it.next())}`);
+    </script>
+  </body>
+</html>
