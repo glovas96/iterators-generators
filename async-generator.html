@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>async generator</title>
+    <link rel="stylesheet" href="skin.css" />
+  </head>
+  <body>
+    <h1>async function*</h1>
+    <p><a href="hub.html">hub</a></p>
+    <pre id="out"></pre>
+    <script>
+      const out = document.getElementById('out');
+      function log(line) {
+        console.log(line);
+        out.textContent += line + '\n';
+      }
+
+      function tick(ms, value) {
+        return new Promise((r) => setTimeout(() => r(value), ms));
+      }
+
+      async function* stream() {
+        yield await tick(40, 'one');
+        yield await tick(40, 'two');
+      }
+
+      (async () => {
+        for await (const v of stream()) {
+          log(`for await ${v}`);
+        }
+        log('done');
+      })();
+    </script>
+  </body>
+</html>

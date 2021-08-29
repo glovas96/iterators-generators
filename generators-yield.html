@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>generators</title>
+    <link rel="stylesheet" href="skin.css" />
+  </head>
+  <body>
+    <h1>function* и yield*</h1>
+    <p><a href="hub.html">hub</a></p>
+    <pre id="out"></pre>
+    <script>
+      const out = document.getElementById('out');
+      function log(line) {
+        console.log(line);
+        out.textContent += line + '\n';
+      }
+
+      function* range(from, to) {
+        for (let n = from; n <= to; n += 1) yield n;
+      }
+
+      function* merge() {
+        yield 'start';
+        yield* range(2, 4);
+        return 'end';
+      }
+
+      const gen = merge();
+      let step = gen.next();
+      while (!step.done) {
+        log(`yield ${step.value}`);
+        step = gen.next();
+      }
+      log(`return ${step.value}`);
+    </script>
+  </body>
+</html>
